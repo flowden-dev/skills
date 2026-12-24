@@ -125,6 +125,30 @@ class BundleTests(Case):
                 "database-upgrades/one-upgrade.sql", "one.patch", "two.patch",
             ])
 
+    def test_other_scripts_get_their_own_folder(self):
+        work = self.repo({"a.txt": b"1\n"})
+        (work / "a.txt").write_bytes(b"2\n")
+        script = self.tmp / "move-settings.ps1"
+        script.write_bytes(b"exit 0\r\n")
+        todo = [{"level": "recommended", "text": "Run `move-settings.ps1` once on each PC."}]
+        data = report("demo", attention=todo)
+        base = ("--repo", "demo", work)
+        result, out = self.build(data, *base, "--script", "settings-migration", script)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with zipfile.ZipFile(out) as archive:
+            self.assertEqual(archive.read("settings-migration/move-settings.ps1"), b"exit 0\r\n")
+            self.assertFalse([n for n in archive.namelist() if n.startswith("database-upgrades")])
+        result, _ = self.build(report("demo"), *base, "--script", "settings-migration", script)
+        self.assertIn("needs a required or recommended to-do", result.stderr)
+        for folder, message in (("scripts", "must say what"), ("database-upgrades", "use --database"),
+                                ("changed-files", "cannot use"), ("../x", "unsafe")):
+            result, _ = self.build(data, *base, "--script", folder, script)
+            self.assertEqual(result.returncode, 1, folder)
+            self.assertIn(message, result.stderr)
+        required = report("demo", attention=[dict(todo[0], level="required")])
+        result, _ = self.build(required, *base, "--database", script)
+        self.assertIn("is not a database script", result.stderr)
+
     def test_line_ending_attributes(self):
         work = self.repo({".gitattributes": b"* text=auto\n*.cmd text eol=crlf\n", "a.cmd": b"one\r\ntwo\r\n"})
         (work / "a.cmd").write_bytes(b"one\r\n2\r\n")

@@ -6,8 +6,10 @@ Use this skill if you want an agent to write the code but want to apply and comm
 __README.html                        report with to-dos and commit messages
 shop-api.patch                       one Git patch per repository
 changed-files/                       complete versions of the changed files
-database-upgrades/                   scripts for a live database, if needed
+database-upgrades/                   SQL or migration scripts, only if a live database has to change
 ```
+
+If a task needs another script that you run once, it gets a folder named after its purpose, for example `settings-migration/`. The to-do list says when to run it.
 
 ![The report: status, to-do list, commit message and a summary of the change](images/report.png)
 

@@ -7,7 +7,7 @@ Usage:
 report.json   Report data (schema in SKILL.md). Keep it outside the ZIP.
 OUT           Where to write the rendered report, normally the ZIP staging root.
 --bundle DIR  Cross-check the data against the staged ZIP contents: patch files,
-              changed-files entries and database scripts.
+              changed-files entries and the scripts to run.
 
 Exit status: 0 when the report is valid (warnings may still be printed), 1 on errors.
 Standard library only; Python 3.8 or newer.
@@ -26,6 +26,10 @@ PROBLEM_STATES = {"open", "limitation", "fixed"}
 CHECK_RESULTS = {"passed", "failed", "skipped"}
 CHANGES = {"added", "modified", "deleted", "renamed", "mode"}
 MODES = {"100644", "100755"}
+DATABASE_FOLDER = "database-upgrades"
+VAGUE_FOLDERS = {"scripts", "script", "misc", "other", "extra", "extras", "files", "tools"}
+FOLDER_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+SHELL_SUFFIXES = (".bat", ".cmd", ".ps1", ".sh")
 TOP_KEYS = {"schema", "id", "title", "generated", "theme", "accent", "repositories", "status",
             "attention", "summary", "problems", "checks", "files", "commits"}
 ITEM_KEYS = {
@@ -299,16 +303,23 @@ def check_bundle(r, root, lists, patches, multi):
     for p in sorted(actual - expected):
         r.err("bundle", f"changed-files/{p} is in the ZIP but missing from the report's file list")
 
-    db_root = os.path.join(root, "database-upgrades")
-    if os.path.isdir(db_root):
+    todos = [a for a in lists["attention"] if isinstance(a, dict)]
+    folders = sorted(n for n in os.listdir(root) if n != "changed-files" and os.path.isdir(os.path.join(root, n)))
+    for folder in folders:
+        database = folder == DATABASE_FOLDER
+        if not database and (not FOLDER_RE.match(folder) or folder in VAGUE_FOLDERS):
+            r.err("bundle", f"folder {folder!r} must say what its scripts are for, such as settings-migration")
+        levels = {"required"} if database else {"required", "recommended"}
         todo_text = [" ".join(str(a.get(k, "")) for k in ("text", "detail", "command"))
-                     for a in lists["attention"] if isinstance(a, dict) and a.get("level") == "required"]
-        for dirpath, _, names in os.walk(db_root):
+                     for a in todos if a.get("level") in levels]
+        for dirpath, _, names in os.walk(os.path.join(root, folder)):
             for n in names:
                 rel = os.path.relpath(os.path.join(dirpath, n), root).replace(os.sep, "/")
+                if database and n.lower().endswith(SHELL_SUFFIXES):
+                    r.err("bundle", f"{rel} is not a database script; put it in a folder named after its purpose")
                 if not any(rel in t or n in t for t in todo_text):
-                    r.err("bundle", f"{rel} needs a required to-do item that names it and says when to run it")
-    allowed = {"__README.html", "changed-files", "database-upgrades"} | set(on_disk)
+                    r.err("bundle", f"{rel} needs a {' or '.join(sorted(levels, reverse=True))} to-do item that names it and says when to run it")
+    allowed = {"__README.html", "changed-files"} | set(folders) | set(on_disk)
     for n in os.listdir(root):
         if n not in allowed:
             r.warn("bundle", f"unexpected entry at ZIP root: {n!r}")

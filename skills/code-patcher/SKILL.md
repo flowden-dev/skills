@@ -4,7 +4,7 @@ description: Deliver code changes as validated ZIP bundles with Git .patch files
 license: MIT
 compatibility: Needs Git 2.32 or newer and Python 3.8 or newer. No packages or network access.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Code Patcher
@@ -50,7 +50,8 @@ python3 scripts/build_bundle.py report.json <name>.zip --repo <repository> <scra
 
 - Repeat `--repo` for every repository. Its name must match the `repositories` entry in the report.
 - `--source` checks, without writing, that the patch still applies to the original files. Use it whenever the original is available on disk. For a connected remote, compare the current branch revision with your baseline instead. If the source changed, establish the intended baseline before you deliver.
-- `--database <file>` adds an upgrade script. Repeat it for each script.
+- `--database <file>` adds a database upgrade script to `database-upgrades`. Repeat it for each script.
+- `--script <folder> <file>` adds any other script the operator has to run once. Name the folder after its purpose, such as `settings-migration`.
 - `--report-copy <folder>` also writes `__README.html` next to the ZIP.
 - The script fills in the file list, the time and two patch checks, renders the report and re-reads the finished ZIP. It writes nothing when a check fails. Fix every error and rerun. Read each warning and fix it unless it is clearly wrong for this task.
 - Use `--allow-crlf-failure` only when the target never uses Windows line ending conversion, or after telling the operator why it cannot be fixed.
@@ -64,12 +65,15 @@ __README.html
 <repository>.patch
 changed-files/<repository-relative paths>
 database-upgrades/<repository>-upgrade.sql
+<purpose>/<script>
 ```
 
 - Use short, descriptive, filesystem-safe filenames, and name the ZIP after the task. With several repositories, `changed-files` has one folder per repository. Use matching repository names consistently.
 - `changed-files` holds the complete final version of every added, modified and renamed file. Deleted files are only listed in the report.
+- `database-upgrades` is only for scripts that change a live database. Leave the folder out when the task has none.
 - Include database upgrade scripts only when required. Use `.sql` for SQL engines and the deployment system's native migration format otherwise. Keep repository-owned migration files in the patch and `changed-files`. Any duplicate executable copy in `database-upgrades` must be byte-identical. Add a required to-do item that names the script, the target database and when to run it, with the script path in `command`. If the script ships through both routes, say in its `detail` to run only one of them.
-- Keep `.git`, unrelated source files, secrets, caches, build outputs, internal notes, test logs, extra reports and helper scripts out of the ZIP. Include actual source tests when they are part of the requested change.
+- Add another script only when the operator has to run it once and it does not belong in the repository. Put it in a folder named after its purpose, never in `database-upgrades` or a vague folder such as `scripts`. Add a `required` or `recommended` to-do item that names the script, where to run it and when. Scripts that belong to the project go in the patch.
+- Keep `.git`, unrelated source files, secrets, caches, build outputs, internal notes, test logs, extra reports and your own helper scripts out of the ZIP. Include actual source tests when they are part of the requested change.
 - Save and expose the final ZIP using the environment's normal artifact-delivery mechanism. When the environment shows delivered files one by one, also deliver the `--report-copy` file beside the ZIP so the operator can read it without unpacking. Do not replace the ZIP with pasted diffs.
 - Keep the final chat reply short: link the ZIP, give the task status and the number of required actions in one line, and mention only limitations or deployment requirements the operator must know before opening the report.
 

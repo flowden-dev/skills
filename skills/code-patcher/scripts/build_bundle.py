@@ -3,7 +3,8 @@
 
 Usage:
     python3 build_bundle.py report.json OUT.zip --repo NAME WORKDIR [--repo NAME WORKDIR ...]
-        [--source NAME DIR] [--database FILE] [--report-copy DIR]
+        [--source NAME DIR] [--database FILE] [--script FOLDER FILE]
+        [--report-copy DIR]
 
 WORKDIR is the root of a disposable Git copy whose index holds the baseline and whose
 working files hold the edits. New files need `git add --intent-to-add`. The script only
@@ -371,14 +372,20 @@ def build(args, tmp):
         add_check(data, CRLF_CHECK, "passed")
     add_check(data, APPLY_CHECK, "passed")
 
-    for script in map(Path, args.database):
-        target = staging / "database-upgrades" / script.name
-        if unsafe(script.name) or target.exists():
-            raise BundleError(f"database script name is unsafe or used twice: {script.name}")
+    scripts = [(render_report.DATABASE_FOLDER, file) for file in args.database]
+    for folder, file in args.script:
+        if folder in ("changed-files", render_report.DATABASE_FOLDER):
+            raise BundleError(f"--script cannot use {folder}; use --database for database scripts")
+        scripts.append((folder, file))
+    for folder, script in ((folder, Path(file)) for folder, file in scripts):
+        target = staging / folder / script.name
+        if unsafe(folder) or "/" in folder or unsafe(script.name) or target.exists():
+            raise BundleError(f"script name is unsafe or used twice: {folder}/{script.name}")
         content = script.read_bytes()
-        for copy in (staging / "changed-files").rglob(script.name):
-            if copy.read_bytes() != content:
-                raise BundleError(f"{script.name} differs from its copy in changed-files")
+        if folder == render_report.DATABASE_FOLDER:
+            for copy in (staging / "changed-files").rglob(script.name):
+                if copy.read_bytes() != content:
+                    raise BundleError(f"{script.name} differs from its copy in changed-files")
         target.parent.mkdir(exist_ok=True)
         target.write_bytes(content)
 
@@ -413,7 +420,9 @@ def main():
     parser.add_argument("--source", nargs=2, action="append", default=[], metavar=("NAME", "DIR"),
                         help="also check that the patch applies to this original, without changing it")
     parser.add_argument("--database", action="append", default=[], metavar="FILE",
-                        help="add an upgrade script to database-upgrades/")
+                        help="add a database upgrade script to database-upgrades/")
+    parser.add_argument("--script", nargs=2, action="append", default=[], metavar=("FOLDER", "FILE"),
+                        help="add another script to run by hand, in a folder named after its purpose")
     parser.add_argument("--report-copy", metavar="DIR", help="also write __README.html to this folder")
     parser.add_argument("--allow-crlf-failure", action="store_true",
                         help="deliver a patch that fails with the other core.autocrlf setting and say so in the report")
