@@ -1,0 +1,41 @@
+# Skills
+
+Skills for coding agents such as Claude and Codex. Each one is a folder with a `SKILL.md` that the agent reads when a task calls for it.
+
+| Skill | What it does |
+| --- | --- |
+| [code-patcher](docs/code-patcher.md) | The agent leaves your repository alone and hands you a ZIP with Git patches, the changed files and a one-page report |
+
+## Install
+
+### Claude app
+
+Download `code-patcher.zip` from the [latest release](https://github.com/flowden-dev/skills/releases/latest) and upload it as a skill. Claude's help center [shows where](https://support.claude.com/en/articles/12512180). Code execution has to be turned on.
+
+### Claude Code
+
+```text
+/plugin marketplace add flowden-dev/skills
+/plugin install code-patcher@flowden-skills
+```
+
+### Codex and other agents
+
+```sh
+npx skills add flowden-dev/skills --skill code-patcher
+```
+
+You can also copy `skills/code-patcher` into your agent's skills folder.
+
+## Development
+
+```sh
+python -m unittest discover -s tests
+python scripts/package.py
+```
+
+The tests need Python and Git. The second command checks each skill and packs it into `dist/`.
+
+## License
+
+[MIT](LICENSE)

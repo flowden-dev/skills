@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Code Patcher report</title>
+<link id="favicon" rel="icon" href="data:,">
+<style>
+:root, [data-theme="dark"] {
+  --bg: #12151b; --panel: #181c24; --panel-2: #1e232d; --line: #272d39; --line-2: #343b49;
+  --text: #e9ebf0; --soft: #b9c0cc; --muted: #828b9a;
+  --green: #4cc38a; --amber: #f0b44c; --red: #f2685c; --blue: #6cb2ff; --accent: #93a4ff;
+  --code: #0f1217; --on-accent: #0f1217;
+}
+[data-theme="light"] {
+  --bg: #f3f4f7; --panel: #ffffff; --panel-2: #f6f7f9; --line: #e2e5eb; --line-2: #cfd4dc;
+  --text: #171a20; --soft: #3c4350; --muted: #6b7381;
+  --green: #17864f; --amber: #a86a00; --red: #cc3a2f; --blue: #1f6fd1; --accent: #4456d6;
+  --code: #f4f5f8; --on-accent: #ffffff;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased; border-top: 3px solid var(--tone, var(--line-2));
+}
+body[data-tone="ok"] { --tone: var(--green); } body[data-tone="warn"] { --tone: var(--amber); } body[data-tone="bad"] { --tone: var(--red); }
+code, pre, .mono { font-family: "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, ui-monospace, monospace; }
+code { font-size: .87em; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 .3em; overflow-wrap: anywhere; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.page { max-width: 800px; margin: 0 auto; padding: 28px 24px 56px; }
+
+/* header */
+header { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pill { flex: none; font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; color: var(--tone); background: color-mix(in srgb, var(--tone) 14%, transparent); border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent); }
+h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.01em; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.repo { flex: none; color: var(--muted); font-size: 13px; }
+.theme { flex: none; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+.theme:hover { color: var(--text); border-color: var(--line-2); }
+.reason { margin: 14px 0 0; padding: 10px 14px; border-radius: 8px; background: color-mix(in srgb, var(--tone) 10%, transparent); border-left: 3px solid var(--tone); color: var(--text); }
+
+/* sections */
+section { margin-top: 34px; }
+h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--soft); display: flex; align-items: baseline; gap: 10px; }
+h2 .aside { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 13px; }
+.text { white-space: pre-line; overflow-wrap: anywhere; }
+.sub { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.calm { display: flex; gap: 10px; align-items: center; color: var(--soft); padding: 12px 14px; border: 1px dashed var(--line-2); border-radius: 10px; }
+.calm::before { content: "✓"; color: var(--green); font-weight: 700; }
+
+/* to do */
+.todos { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+.todo { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; padding: 13px 16px; border-left: 3px solid var(--lv); }
+.todo + .todo { border-top: 1px solid var(--line); }
+.todo[data-level="required"] { --lv: var(--amber); } .todo[data-level="recommended"] { --lv: var(--line-2); }
+.todo input { appearance: none; width: 18px; height: 18px; margin: 2px 0 0; border: 1.5px solid var(--line-2); border-radius: 5px; cursor: pointer; display: grid; place-items: center; background: transparent; }
+.todo input:checked { background: var(--green); border-color: var(--green); }
+.todo input:checked::after { content: ""; width: 9px; height: 5px; border: 2px solid var(--on-accent); border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.todo.done { opacity: .45; } .todo.done .main { text-decoration: line-through; text-decoration-color: var(--muted); }
+.tag { font-size: 12px; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+.cmd { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 6px 6px 12px; background: var(--code); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.cmd code { flex: 1; min-width: 0; background: none; border: 0; padding: 0; font-size: 13px; white-space: pre; overflow-x: auto; }
+.notes { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.notes li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; padding: 0 16px 0 19px; color: var(--soft); font-size: 14px; }
+.notes li::before { content: "i"; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 Georgia, serif; color: var(--blue); border: 1.5px solid color-mix(in srgb, var(--blue) 60%, transparent); }
+
+/* buttons */
+.btn { border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text); border-radius: 7px; padding: 4px 12px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { filter: brightness(1.08); color: var(--on-accent); }
+.btn.copied, .btn.copied:hover { background: var(--green); border-color: var(--green); color: var(--on-accent); }
+
+/* commits */
+.commit { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+.commit + .commit { margin-top: 12px; }
+.commit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); }
+.commit-bar .file { flex: 1; min-width: 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.commit-bar .n { color: var(--muted); font-size: 13px; }
+.msg { margin: 0; padding: 14px 16px; background: var(--code); font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; cursor: copy; max-height: 320px; overflow-y: auto; }
+.msg .subject { color: var(--text); font-weight: 600; }
+.msg .body { color: var(--soft); }
+.msg .subject:hover, .msg .body:hover { color: var(--accent); }
+.commit-bar .copies { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* what changed */
+.changes { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.changes li { padding-left: 16px; position: relative; color: var(--text); }
+.changes li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .8; }
+.changes .where { color: var(--muted); font-size: 13px; margin-right: 6px; }
+
+/* issues */
+.issues { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.issue { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+.state { font-size: 12.5px; font-weight: 600; color: var(--st); padding-top: 1px; }
+.issue[data-s="open"] { --st: var(--red); } .issue[data-s="limitation"] { --st: var(--amber); } .issue[data-s="fixed"] { --st: var(--muted); }
+.issue[data-s="fixed"] .text { color: var(--soft); }
+
+/* checks */
+.checkline { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 14px; color: var(--soft); }
+.checkline .ok { color: var(--green); } .checkline .bad { color: var(--red); } .checkline .skip { color: var(--amber); }
+.linkish { background: none; border: 0; padding: 0; cursor: pointer; color: var(--soft); text-decoration: underline dotted var(--line-2); text-underline-offset: 3px; }
+.checklist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+.checklist li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; }
+.checklist .ic { font-weight: 700; text-align: center; }
+.checklist [data-r="passed"] .ic { color: var(--green); } .checklist [data-r="failed"] .ic { color: var(--red); } .checklist [data-r="skipped"] .ic { color: var(--amber); }
+
+/* files */
+details.files { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 14px; }
+details.files summary { cursor: pointer; list-style: none; color: var(--muted); font-size: 13.5px; display: flex; gap: 10px; align-items: baseline; }
+details.files summary::-webkit-details-marker { display: none; }
+details.files summary::before { content: "›"; display: inline-block; transition: transform .15s; }
+details.files[open] summary::before { transform: rotate(90deg); }
+details.files summary:hover { color: var(--soft); }
+.plus { color: var(--green); } .minus { color: var(--red); }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.k { width: 72px; color: var(--muted); }
+td.p { overflow-wrap: anywhere; }
+td.n { text-align: right; white-space: nowrap; }
+tr.grp td { color: var(--soft); font-weight: 600; padding-top: 14px; border-bottom-color: var(--line-2); }
+.from { color: var(--muted); }
+.meta { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.meta ul { margin: 4px 0 0; padding-left: 18px; }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); background: var(--text); color: var(--bg); padding: 7px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.fatal { max-width: 640px; margin: 48px auto; padding: 16px; border: 1px solid var(--red); border-radius: 10px; color: var(--red); }
+.hidden { display: none !important; }
+@media (max-width: 600px) { .repo { display: none; } .issue { grid-template-columns: minmax(0, 1fr); gap: 0; } h1 { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media print { .btn, .theme, .toast { display: none !important; } body { border-top: 0; } }
+</style>
+</head>
+<body data-tone="ok">
+<noscript><div class="fatal">This report needs JavaScript. The raw data is in the page source.</div></noscript>
+<div class="page" id="app">
+  <header>
+    <span class="pill" id="pill"></span>
+    <h1 id="title"></h1>
+    <span class="repo" id="repo"></span>
+    <button class="theme" id="theme" type="button" title="Switch light/dark (T)" aria-label="Switch light/dark"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+  </header>
+  <p class="reason hidden" id="reason"></p>
+
+  <section id="sec-todo">
+    <h2>To do <span class="aside" id="todo-progress"></span></h2>
+    <div id="todo"></div>
+  </section>
+
+  <section id="sec-commits">
+    <h2 id="commit-title">Commit message</h2>
+    <div id="commits"></div>
+  </section>
+
+  <section id="sec-changes">
+    <h2>What changed</h2>
+    <ul class="changes" id="changes"></ul>
+  </section>
+
+  <section id="sec-issues" class="hidden">
+    <h2>Issues</h2>
+    <ul class="issues" id="issues"></ul>
+  </section>
+
+  <section id="sec-checks">
+    <h2>Checks</h2>
+    <div id="checks"></div>
+  </section>
+
+  <details class="files" id="sec-files">
+    <summary id="files-summary"></summary>
+    <div id="files"></div>
+  </details>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="application/json" id="report-data">__REPORT_DATA__</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    return n;
+  };
+  // Plain text with `inline code`. DOM nodes only, never innerHTML.
+  const rich = (str, cls) => {
+    const s = el('span', { class: cls || 'text' });
+    String(str ?? '').split('`').forEach((p, i) => { if (p) s.append(i % 2 ? el('code', { text: p }) : document.createTextNode(p)); });
+    return s;
+  };
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* unavailable */ } }
+  };
+  const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  const fatal = (m) => $('app').replaceChildren(el('div', { class: 'fatal', text: m }));
+
+  const raw = $('report-data').textContent.trim();
+  if (!raw || raw === '__REPORT' + '_DATA__') { fatal('Empty report template. Render it with scripts/render_report.py.'); return; }
+  let d; try { d = JSON.parse(raw); } catch (e) { fatal('Report data is not valid JSON: ' + e.message); return; }
+  const arr = (x) => Array.isArray(x) ? x : [];
+  const st = d.status || {}, state = ['done', 'incomplete', 'blocked'].includes(st.state) ? st.state : 'incomplete';
+  const todos = arr(d.attention), changes = arr(d.summary), issues = arr(d.problems), checks = arr(d.checks), files = arr(d.files), commits = arr(d.commits), repos = arr(d.repositories);
+  const rid = d.id || hash((d.title || '') + '|' + (d.generated || '') + '|' + commits.map(c => c.message).join('|'));
+
+  // Theme
+  const root = document.documentElement;
+  root.dataset.theme = store.get('code-patcher:theme') || (d.theme === 'light' ? 'light' : 'dark');
+  if (typeof d.accent === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(d.accent)) root.style.setProperty('--accent', d.accent);
+  const flip = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('code-patcher:theme', root.dataset.theme); };
+  $('theme').addEventListener('click', flip);
+
+  // Copy
+  let tt;
+  const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 1500); };
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fallback */ }
+    const ta = el('textarea', { style: 'position:fixed;top:-999px;opacity:0', readonly: true }); ta.value = text; document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); return ok;
+  };
+  const copyBtn = (getText, what, primary, label) => {
+    label = label || 'Copy';
+    const b = el('button', { class: 'btn' + (primary ? ' primary' : ''), type: 'button' }, label);
+    b.addEventListener('click', async () => {
+      const ok = await copyText(getText());
+      toast(ok ? `${what} copied` : 'Copy failed. Select the text and press Ctrl+C.');
+      if (ok) { b.classList.add('copied'); b.textContent = 'Copied'; setTimeout(() => { b.classList.remove('copied'); b.textContent = label; }, 1300); }
+    });
+    return b;
+  };
+
+  // Header
+  const required = todos.filter(t => t.level === 'required');
+  const openIssues = issues.filter(p => p.state === 'open').length;
+  const failed = checks.filter(c => c.result === 'failed').length;
+  const label = { done: 'Complete', incomplete: 'Incomplete', blocked: 'Blocked' }[state];
+  const tone = state !== 'done' ? 'bad' : (required.length || openIssues || failed ? 'warn' : 'ok');
+  document.body.dataset.tone = tone;
+  $('pill').textContent = label;
+  $('title').textContent = d.title || 'Untitled task'; $('title').title = d.title || '';
+  $('repo').textContent = repos.map(r => r.name).filter(Boolean).join(', ');
+  if (state !== 'done' && st.note) { $('reason').classList.remove('hidden'); $('reason').append(rich(st.note)); }
+  const col = getComputedStyle(document.body).getPropertyValue('--tone').trim() || '#888';
+  $('favicon').href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="${col}"/></svg>`);
+  document.title = (required.length && state === 'done' ? `(${required.length}) ` : '') + `${label}: ${d.title || 'Code Patcher report'}`;
+
+  // To do
+  const actions = todos.filter(t => t.level !== 'info').map((t, i) => ({ t, i })).sort((a, b) => (a.t.level === 'required' ? 0 : 1) - (b.t.level === 'required' ? 0 : 1) || a.i - b.i).map(x => x.t);
+  const notes = todos.filter(t => t.level === 'info' || !t.level);
+  if (!actions.length) $('todo').append(el('div', { class: 'calm', text: commits.length > 1 ? 'Nothing else to do. Apply the patches and commit.' : 'Nothing else to do. Apply the patch and commit.' }));
+  else {
+    const ul = el('ul', { class: 'todos' });
+    const progress = () => { const n = ul.querySelectorAll('.todo.done').length; $('todo-progress').textContent = `${n} of ${actions.length} done`; };
+    actions.forEach(t => {
+      const key = `code-patcher:${rid}:${hash(t.text || '')}`;
+      const box = el('input', { type: 'checkbox', 'aria-label': 'Done' });
+      const body = el('div', {}, el('div', { class: 'main' }, rich(t.text), t.level === 'recommended' ? el('span', { class: 'tag', text: 'Optional' }) : null), t.detail ? rich(t.detail, 'sub text') : null);
+      if (t.command) body.append(el('div', { class: 'cmd' }, el('code', { text: t.command }), copyBtn(() => t.command, 'Command')));
+      const li = el('li', { class: 'todo', 'data-level': t.level }, box, body);
+      box.checked = store.get(key) === '1'; li.classList.toggle('done', box.checked);
+      box.addEventListener('change', () => { li.classList.toggle('done', box.checked); store.set(key, box.checked ? '1' : null); progress(); });
+      ul.append(li);
+    });
+    $('todo').append(ul); progress();
+  }
+  if (notes.length) $('todo').append(el('ul', { class: 'notes' }, notes.map(t => el('li', {}, el('div', {}, rich(t.text), t.detail ? rich(t.detail, 'sub text') : null)))));
+
+  // Commits
+  const copiers = [];
+  $('commit-title').textContent = commits.length > 1 ? 'Commit messages' : 'Commit message';
+  if (commits.length > 1) $('commit-title').append(el('span', { class: 'aside', text: 'Apply in this order' }));
+  // Body paragraphs go on one line each so Git clients wrap them; lists, indented lines and trailers keep their breaks.
+  const isListLine = (l) => /^\s*([-*+]|\d+[.)])\s/.test(l) || /^\s/.test(l);
+  const isTrailers = (ls) => ls.every(l => /^[A-Za-z][\w-]*: \S/.test(l));
+  const unwrap = (body) => body.split(/\n[ \t]*\n+/).map(p => p.replace(/\s+$/, '')).filter(p => p.trim()).map(p => {
+    const ls = p.split('\n');
+    if (isTrailers(ls)) return ls.join('\n');
+    const out = [];
+    ls.forEach(l => { if (out.length && !isListLine(l)) out[out.length - 1] = out[out.length - 1].replace(/\s+$/, '') + ' ' + l.trim(); else out.push(l.replace(/\s+$/, '')); });
+    return out.join('\n');
+  }).join('\n\n');
+  commits.forEach((c, i) => {
+    const lines = String(c.message || '').replace(/\r\n/g, '\n').replace(/\s+$/, '').split('\n');
+    const subject = lines[0].trim(), body = unwrap(lines.slice(1).join('\n').replace(/^\s*\n/, ''));
+    const msg = body ? `${subject}\n\n${body}` : subject;
+    const all = copyBtn(() => msg, 'Commit message', true, body ? 'Copy all' : 'Copy');
+    all.title = i < 9 ? `Copy the whole message (press ${i + 1})` : 'Copy the whole message';
+    copiers.push(() => all.click());
+    const copies = el('div', { class: 'copies' });
+    let head = null, desc = null;
+    if (body) {
+      head = copyBtn(() => subject, 'Header', false, 'Header'); head.title = 'Copy the first line only';
+      desc = copyBtn(() => body, 'Description', false, 'Description'); desc.title = 'Copy everything after the first line';
+      copies.append(head, desc);
+    }
+    copies.append(all);
+    const subj = el('span', { class: 'subject', text: subject, title: body ? 'Click to copy the header' : 'Click to copy' });
+    const pre = el('pre', { class: 'msg' }, subj, body ? el('span', { class: 'body', text: '\n\n' + body, title: 'Click to copy the description' }) : null);
+    pre.addEventListener('click', (e) => {
+      if (getSelection().toString()) return;
+      if (head && e.target === subj) head.click(); else if (desc && e.target !== subj) desc.click(); else all.click();
+    });
+    $('commits').append(el('div', { class: 'commit' },
+      el('div', { class: 'commit-bar' }, commits.length > 1 ? el('span', { class: 'n', text: `${i + 1}.` }) : null, el('span', { class: 'file mono', text: c.patch || '' }), copies), pre));
+  });
+
+  // What changed
+  changes.forEach(s => $('changes').append(el('li', {}, s.label ? el('span', { class: 'where', text: s.label }) : null, rich(s.text))));
+  if (!changes.length) $('sec-changes').classList.add('hidden');
+
+  // Issues
+  if (issues.length) {
+    $('sec-issues').classList.remove('hidden');
+    const rank = { open: 0, limitation: 1, fixed: 2 }, name = { open: 'Open', limitation: 'Not verified', fixed: 'Fixed' };
+    issues.map((p, i) => ({ p, i })).sort((a, b) => (rank[a.p.state] ?? 3) - (rank[b.p.state] ?? 3) || a.i - b.i).forEach(({ p }) =>
+      $('issues').append(el('li', { class: 'issue', 'data-s': p.state }, el('span', { class: 'state', text: name[p.state] || 'Note' }), el('div', {}, rich(p.text), p.resolution ? rich(p.resolution, 'sub text') : null))));
+  }
+
+  // Checks
+  const passed = checks.filter(c => c.result === 'passed'), notOk = checks.filter(c => c.result !== 'passed');
+  if (!checks.length) $('checks').append(el('div', { class: 'checkline', text: 'No checks were run.' }));
+  else {
+    const line = el('div', { class: 'checkline' });
+    const list = el('ul', { class: 'checklist' });
+    const item = (c) => el('li', { 'data-r': c.result }, el('span', { class: 'ic', text: { passed: '✓', failed: '✕', skipped: '–' }[c.result] || '?' }), el('div', {}, rich(c.name), c.note ? rich(c.note, 'sub text') : null));
+    const passedList = el('ul', { class: 'checklist hidden' }, passed.map(item));
+    if (passed.length) line.append(el('span', {}, el('span', { class: 'ok', text: '✓ ' }), el('button', { class: 'linkish', type: 'button', title: 'Show', onclick: () => passedList.classList.toggle('hidden') }, `${passed.length} passed`)));
+    const f = notOk.filter(c => c.result === 'failed').length, s = notOk.length - f;
+    if (f) line.append(el('span', {}, el('span', { class: 'bad', text: '✕ ' }), `${f} failed`));
+    if (s) line.append(el('span', {}, el('span', { class: 'skip', text: '– ' }), `${s} skipped`));
+    notOk.sort((a, b) => (a.result === 'failed' ? 0 : 1) - (b.result === 'failed' ? 0 : 1)).forEach(c => list.append(item(c)));
+    $('checks').append(...[line, notOk.length ? list : null, passedList].filter(Boolean));
+  }
+
+  // Files
+  const add = files.reduce((n, f) => n + (Number(f.added) || 0), 0), del = files.reduce((n, f) => n + (Number(f.removed) || 0), 0);
+  $('files-summary').append(`${files.length} ${files.length === 1 ? 'file' : 'files'} changed`, (add || del) ? el('span', {}, el('span', { class: 'plus', text: `+${add}` }), ' ', el('span', { class: 'minus', text: `−${del}` })) : '');
+  if (!files.length) $('sec-files').classList.add('hidden');
+  else {
+    const kind = { added: 'Added', modified: 'Changed', deleted: 'Deleted', renamed: 'Renamed', mode: 'Mode' };
+    const multi = new Set(files.map(f => f.repo || '')).size > 1;
+    const tb = el('tbody', {}); let last = null;
+    files.slice().sort((a, b) => (multi ? String(a.repo || '').localeCompare(String(b.repo || '')) : 0) || String(a.path).localeCompare(String(b.path))).forEach(f => {
+      if (multi && f.repo !== last) { last = f.repo; tb.append(el('tr', { class: 'grp' }, el('td', { colspan: '3', text: f.repo || '' }))); }
+      const p = el('td', { class: 'p mono' }); if (f.change === 'renamed' && f.from) p.append(el('span', { class: 'from', text: f.from + ' → ' })); p.append(f.path || '');
+      if (f.mode) p.append(el('span', { class: 'from', text: ` (${f.mode === '100755' ? 'executable' : 'not executable'})` }));
+      const n = el('td', { class: 'n mono' });
+      if (f.added != null || f.removed != null) n.append(el('span', { class: 'plus', text: '+' + (f.added || 0) }), ' ', el('span', { class: 'minus', text: '−' + (f.removed || 0) }));
+      else if (f.binary) n.append(el('span', { class: 'from', text: 'binary' }));
+      tb.append(el('tr', {}, el('td', { class: 'k', text: kind[f.change] || f.change || '' }), p, n));
+    });
+    $('files').append(el('table', {}, tb));
+    const pre = (f) => multi && f.repo ? f.repo + '/' : '';
+    const gone = files.filter(f => f.change === 'deleted').map(f => pre(f) + f.path).concat(files.filter(f => f.change === 'renamed' && f.from).map(f => pre(f) + f.from));
+    const ex = files.filter(f => f.mode === '100755').map(f => pre(f) + f.path);
+    const meta = el('div', { class: 'meta' });
+    if (repos.some(r => r.baseline)) meta.append(el('div', {}, 'Based on ', ...repos.filter(r => r.baseline).flatMap((r, i) => [i ? ', ' : '', `${r.name} `, el('code', { text: r.baseline })])));
+    if (gone.length || ex.length) {
+      const ul = el('ul', {});
+      if (gone.length) ul.append(el('li', {}, 'Delete ', ...gone.flatMap((p, i) => [i ? ', ' : '', el('code', { text: p })])));
+      if (ex.length) ul.append(el('li', {}, 'Make executable ', ...ex.flatMap((p, i) => [i ? ', ' : '', el('code', { text: p })])));
+      meta.append(el('div', { style: 'margin-top:8px' }, 'Copying changed-files by hand instead of applying the patch? Also:'), ul);
+    }
+    if (meta.childNodes.length) $('files').append(meta);
+  }
+
+  // Keys: 1-9 copy commit messages, T switches theme
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target; if (t && (t.isContentEditable || /^(TEXTAREA|SELECT)$/.test(t.tagName) || (t.tagName === 'INPUT' && t.type !== 'checkbox'))) return;
+    if (/^[1-9]$/.test(e.key) && copiers[+e.key - 1]) { e.preventDefault(); copiers[+e.key - 1](); }
+    else if (e.key === 't' || e.key === 'T') flip();
+  });
+})();
+</script>
+</body>
+</html>

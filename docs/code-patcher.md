@@ -1,0 +1,47 @@
+# code-patcher
+
+Use this skill if you want an agent to write the code but want to apply and commit it yourself. The agent works in a scratch copy and never writes to your repository. You get one ZIP per task:
+
+```text
+__README.html                        report with to-dos and commit messages
+shop-api.patch                       one Git patch per repository
+changed-files/                       complete versions of the changed files
+database-upgrades/                   scripts for a live database, if needed
+```
+
+![The report: status, to-do list, commit message and a summary of the change](images/report.png)
+
+## Use it
+
+Ask for a change as usual and mention the skill once:
+
+> Use code-patcher. Pending orders should expire after 30 minutes and release their stock.
+
+The agent needs to be able to read the repository, for example as a ZIP upload, a local folder or a GitHub link. If a live database is involved, it asks which version you run.
+
+## Apply the result
+
+[Patch2Repo](https://github.com/flowden-dev/Patch2Repo) opens the ZIP directly on Windows. It finds the matching repository, shows every change side by side, and takes the commit message and to-do list from the report. You can then apply, commit and push with one click.
+
+With plain Git, unpack the ZIP and run this in your repository:
+
+```sh
+git apply --check path/to/shop-api.patch
+git apply path/to/shop-api.patch
+```
+
+Then copy the commit message from the report. If you prefer to copy files by hand, use `changed-files`. The report's file list names files to delete.
+
+## What is checked
+
+`build_bundle.py` creates the patch with Git and applies it to a fresh copy of the baseline before anything is packed. The result has to match the agent's edits, including binary files, deletions and file modes. It repeats this with the other line ending setting, because many Windows checkouts convert them. If your original files are available, it also checks that the patch still fits them. When a check fails, no ZIP is written.
+
+Tests of your own project are up to the agent. The report lists what it ran, what failed and what it could not check.
+
+## Limits
+
+- Symlinks, submodules and renames that only change letter case are not supported.
+- A patch can have up to 2,000 files and 32 MiB, and each file up to 32 MiB.
+- The scripts need Git 2.32 or newer and Python 3.8 or newer.
+
+The report also contains its data as JSON in the `report-data` script element, so other tools can read it. The fields are described in [SKILL.md](../skills/code-patcher/SKILL.md#fields).

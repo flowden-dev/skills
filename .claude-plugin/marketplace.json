@@ -1,0 +1,12 @@
+{
+  "name": "flowden-skills",
+  "description": "Skills for coding agents",
+  "owner": { "name": "flowden" },
+  "plugins": [
+    {
+      "name": "code-patcher",
+      "source": "./skills/code-patcher",
+      "description": "Deliver code changes as verified ZIP bundles with Git patches, changed files and a one-page report"
+    }
+  ]
+}

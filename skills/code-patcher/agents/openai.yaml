@@ -1,0 +1,14 @@
+interface:
+  display_name: Code Patcher
+  short_description: Validated patch ZIPs without changing your repositories
+  default_prompt: Use $code-patcher to deliver the requested changes as a validated
+    patch ZIP with changed files and concise commit messages.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
