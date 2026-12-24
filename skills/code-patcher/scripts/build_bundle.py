@@ -405,6 +405,7 @@ def build(args, tmp):
 
 
 def main():
+    render_report.use_utf8_output()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("report", help="report data as JSON, without the file list")
     parser.add_argument("out", help="ZIP to write")

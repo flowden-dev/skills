@@ -334,7 +334,14 @@ def render(data, bundle=None, template=TEMPLATE):
     return (None if r.errors else text.replace(PLACEHOLDER, embed(data))), r
 
 
+def use_utf8_output():
+    """Windows consoles and pipes often use a code page that cannot print every file name."""
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def main():
+    use_utf8_output()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data")
     ap.add_argument("out")

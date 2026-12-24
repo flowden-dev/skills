@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills" / "code-patcher" / "scripts"
 sys.dont_write_bytecode = True
 ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-ENV.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+ENV.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, PYTHONIOENCODING="ascii")
 
 
 def git(folder, *args):
@@ -45,6 +45,7 @@ class Case(unittest.TestCase):
         folder = self.tmp / name
         folder.mkdir()
         git(folder, "init", "-q")
+        git(folder, "config", "core.autocrlf", "false")
         for path, content in files.items():
             target = folder / path
             target.parent.mkdir(parents=True, exist_ok=True)
