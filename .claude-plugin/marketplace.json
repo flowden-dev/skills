@@ -6,7 +6,12 @@
     {
       "name": "code-patcher",
       "source": "./skills/code-patcher",
-      "description": "Deliver code changes as verified ZIP bundles with Git patches, changed files and a one-page report"
+      "description": "Organizes work with .patch files, with a short summary, a to-do list and commit messages ready to copy and paste"
+    },
+    {
+      "name": "cpp-coder",
+      "source": "./skills/cpp-coder",
+      "description": "Writes clean, well-organized C++ with a consistent style and a clear file structure"
     }
   ]
 }

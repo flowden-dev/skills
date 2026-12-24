@@ -1,6 +1,6 @@
 interface:
   display_name: Code Patcher
-  short_description: Validated patch ZIPs without changing your repositories
+  short_description: Patch files with a summary, to-dos and commit messages
   default_prompt: Use $code-patcher to deliver the requested changes as a validated
     patch ZIP with changed files and concise commit messages.
   icon_small: assets/icon.svg

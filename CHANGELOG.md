@@ -1,5 +1,13 @@
 # Changelog
 
+## cpp-coder 1.0.0
+
+- First public release
+
+## code-patcher 1.1.1
+
+- Clearer description
+
 ## code-patcher 1.1.0
 
 - `database-upgrades` holds database scripts only. The build stops if a shell or batch script is put there

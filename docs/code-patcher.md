@@ -1,6 +1,8 @@
 # code-patcher
 
-Use this skill if you want an agent to write the code but want to apply and commit it yourself. The agent works in a scratch copy and never writes to your repository. You get one ZIP per task:
+code-patcher organizes your work with `.patch` files. The agent writes the code, and you apply and commit it yourself. Each patch comes with a short summary of what was done, what you still need to do, and commit messages ready to copy and paste.
+
+The agent works in a scratch copy and never writes to your repository. You get one ZIP per task:
 
 ```text
 __README.html                        report with to-dos and commit messages

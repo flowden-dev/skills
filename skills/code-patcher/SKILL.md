@@ -1,10 +1,10 @@
 ---
 name: code-patcher
-description: Deliver code changes as validated ZIP bundles with Git .patch files, complete changed files, a one-page HTML operator report with one-click commit messages, and live database upgrade scripts when needed. Use for fixes, features, refactors or updates to attached, uploaded or connected repositories when the user wants patches to apply themselves or requires read-only repository access. Use alongside applicable development and review skills.
+description: Organize code changes as validated .patch files, with a short summary of what was done, what still needs to be done and copy-and-paste commit messages. Delivers a ZIP with the Git patches, complete changed files, a one-page HTML report and live database upgrade scripts when needed. Use for fixes, features, refactors or updates to attached, uploaded or connected repositories when the user wants patches to apply themselves or requires read-only repository access. Use alongside applicable development and review skills.
 license: MIT
 compatibility: Needs Git 2.32 or newer and Python 3.8 or newer. No packages or network access.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Code Patcher

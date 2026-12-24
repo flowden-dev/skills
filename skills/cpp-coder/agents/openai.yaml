@@ -1,0 +1,14 @@
+interface:
+  display_name: C++ Coder
+  short_description: Write clean, well-organized C++
+  default_prompt: Use $cpp-coder to write clean, well-organized C++ and preserve
+    existing behavior.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
