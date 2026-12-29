@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   test:
     name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
@@ -27,3 +27,35 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
       - run: python scripts/package.py
+  release:
+    name: Release
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publish new changelog entries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(git describe --tags --abbrev=0 --match 'v*')
+          git show "$last:CHANGELOG.md" > "$RUNNER_TEMP/old.md"
+          awk 'NR == FNR { if (/^## /) old[$0]; next } /^## / { new = !($0 in old) } new' "$RUNNER_TEMP/old.md" CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
+            echo "No new changelog entries since $last"
+            exit 0
+          fi
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" != "$GITHUB_SHA" ]; then
+            echo "main has a newer commit, its run publishes the release"
+            exit 0
+          fi
+          IFS=. read -r major minor _ <<< "${last#v}"
+          tag="v$major.$((minor + 1)).0"
+          python3 scripts/package.py
+          gh release create "$tag" dist/*.zip --title "$tag" --notes-file "$RUNNER_TEMP/notes.md" --latest

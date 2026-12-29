@@ -25,7 +25,7 @@ A repository that belongs to someone else, such as a fork or an upstream project
 ### Small edits
 
 1. Make the change with the conventions the repository already has.
-2. Search the README, docs, changelog and agent files for the names, options, commands, paths and defaults you changed. Correct every place that is now wrong, and document new behavior that a user will notice. Leave the rest of the text alone.
+2. Search the README, docs, changelog and agent files for the names, options, commands, paths and defaults you changed. Correct every place that is now wrong. Add new text only when it passes the test in "What earns a mention". Most changes need no new text, and then the docs stay as they are.
 3. Check the files you touched for broken links, secrets and private data.
 4. Fix what your change caused. List other problems in one or two lines of your reply and leave them unfixed, so the diff stays easy to review. A leaked secret is the exception: report it first and clearly.
 
@@ -48,6 +48,16 @@ A repository that belongs to someone else, such as a fork or an upstream project
 - Write in English unless the repository or the user uses another language.
 
 Run every sentence of prose through the humanizer skill if one is installed (for example `humanizer:humanizer`, in embedded mode). It must leave commands, paths, code and names unchanged. In small edits, use it only on text you changed. If it is missing, recommend it once in your reply with the link https://github.com/blader/humanizer and continue with these rules: short sentences with one fact each, everyday words, no dashes as connectors, no "not just X but Y", no groups of three for rhythm, no bold labels on list items, no emojis, no closing line that repeats the point.
+
+### What earns a mention
+
+Keeping a repository updated means that nothing in it is wrong. It does not mean that every change gets a sentence. Before you add something, ask who would do something differently after reading it:
+
+- README: someone who wants to use the project. New features, options, requirements and changed steps pass. Internal work does not, such as CI jobs, release automation, refactoring, tooling or file moves.
+- `AGENTS.md`: an agent that would otherwise make a mistake. What it can read in the code, a workflow file or a build file stays out.
+- Changelog: a user who updates.
+
+If nobody would, leave it out of the repository and tell the user in your reply. For example, a workflow that now publishes releases by itself needs no text at all, because readers only see the release and agents can read the workflow file.
 
 ### Mentions of AI
 
@@ -97,7 +107,7 @@ Use the tools you already have, such as Git and text search. Do not add a check 
 - Before the first publication, search all commits for secrets and private data too, for example with `git log --all -p`. Look at the author addresses with `git log --all --format='%an <%ae>'`. Never print a secret you found in your reply.
 - Every command from the README and docs works in a clean copy. If you could not test one, say so in your reply.
 
-Then read the README once as the target group. After the first screen, is it clear what this is, what it does and how to start? Cut every sentence that would not be missed.
+Then read the README once as the target group. After the first screen, is it clear what this is, what it does and how to start? Cut every sentence that would not be missed, starting with the ones you just added.
 
 ## Report to the user
 
