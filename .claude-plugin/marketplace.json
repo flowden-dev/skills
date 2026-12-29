@@ -12,6 +12,11 @@
       "name": "cpp-coder",
       "source": "./skills/cpp-coder",
       "description": "Writes clean, well-organized C++ with a consistent style and a clear file structure"
+    },
+    {
+      "name": "ui-designer",
+      "source": "./skills/ui-designer",
+      "description": "Designs interfaces for desktop apps"
     }
   ]
 }

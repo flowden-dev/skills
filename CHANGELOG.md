@@ -1,5 +1,9 @@
 # Changelog
 
+## ui-designer 1.0.0
+
+- First public release, for desktop apps only
+
 ## cpp-coder 1.0.0
 
 - First public release

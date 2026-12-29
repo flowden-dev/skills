@@ -1,0 +1,14 @@
+interface:
+  display_name: UI Designer
+  short_description: Design interfaces for desktop apps
+  default_prompt: Use $ui-designer to design or review the interface of this desktop
+    app.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

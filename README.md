@@ -6,12 +6,13 @@ Skills for coding agents such as Claude and Codex. Each one is a folder with a `
 | --- | --- |
 | [code-patcher](docs/code-patcher.md) | Organizes work with `.patch` files. Each patch comes with a short summary of what was done, what you still need to do, and commit messages ready to copy and paste |
 | [cpp-coder](docs/cpp-coder.md) | Writes clean, well-organized C++ with a consistent style and a clear file structure. It also keeps comments to a minimum |
+| [ui-designer](docs/ui-designer.md) | Designs interfaces for desktop apps |
 
 ## Install
 
 ### Claude app
 
-Download `code-patcher.zip` or `cpp-coder.zip` from the [latest release](https://github.com/flowden-dev/skills/releases/latest) and upload it as a skill. Claude's help center [shows where](https://support.claude.com/en/articles/12512180). Code execution has to be turned on.
+Download `code-patcher.zip`, `cpp-coder.zip` or `ui-designer.zip` from the [latest release](https://github.com/flowden-dev/skills/releases/latest) and upload it as a skill. Claude's help center [shows where](https://support.claude.com/en/articles/12512180). Code execution has to be turned on.
 
 ### Claude Code
 
@@ -19,6 +20,7 @@ Download `code-patcher.zip` or `cpp-coder.zip` from the [latest release](https:/
 /plugin marketplace add flowden-dev/skills
 /plugin install code-patcher@flowden-skills
 /plugin install cpp-coder@flowden-skills
+/plugin install ui-designer@flowden-skills
 ```
 
 ### Codex and other agents
@@ -26,6 +28,7 @@ Download `code-patcher.zip` or `cpp-coder.zip` from the [latest release](https:/
 ```sh
 npx skills add flowden-dev/skills --skill code-patcher
 npx skills add flowden-dev/skills --skill cpp-coder
+npx skills add flowden-dev/skills --skill ui-designer
 ```
 
 You can also copy a skill's folder from `skills/` into your agent's skills folder.
