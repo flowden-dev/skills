@@ -17,6 +17,11 @@
       "name": "ui-designer",
       "source": "./skills/ui-designer",
       "description": "Designs interfaces for desktop apps"
+    },
+    {
+      "name": "repo-writer",
+      "source": "./skills/repo-writer",
+      "description": "Creates and maintains Git repositories"
     }
   ]
 }

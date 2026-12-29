@@ -1,5 +1,9 @@
 # Changelog
 
+## repo-writer 1.0.0
+
+- First public release
+
 ## code-patcher 1.2.0
 
 - Starts on its own for every change to an existing project, also when you don't mention patches or the skill

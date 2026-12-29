@@ -27,7 +27,7 @@ The agent needs to be able to read the repository, for example as a ZIP upload, 
 
 ## Apply the result
 
-[Patch2Repo](https://github.com/flowden-dev/Patch2Repo) opens the ZIP directly on Windows. It finds the matching repository, shows every change side by side, and takes the commit message and to-do list from the report. You can then apply, commit and push with one click.
+[FlowCodr](https://github.com/flowden-dev/FlowCodr) opens the ZIP directly on Windows. It finds the matching repository, shows every change side by side, and takes the commit message and to-do list from the report. You can then apply, commit and push with one click.
 
 With plain Git, unpack the ZIP and run this in your repository:
 

@@ -1,0 +1,13 @@
+interface:
+  display_name: Repo Writer
+  short_description: Create and maintain Git repositories
+  default_prompt: Use $repo-writer to set up this project as a professional repository.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
