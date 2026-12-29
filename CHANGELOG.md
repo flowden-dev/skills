@@ -1,5 +1,10 @@
 # Changelog
 
+## code-patcher 1.2.0
+
+- Starts on its own for every change to an existing project, also when you don't mention patches or the skill
+- Follow-up fixes always get a full ZIP with a report
+
 ## ui-designer 1.0.0
 
 - First public release, for desktop apps only

@@ -1,15 +1,22 @@
 ---
 name: code-patcher
-description: Organize code changes as validated .patch files, with a short summary of what was done, what still needs to be done and copy-and-paste commit messages. Delivers a ZIP with the Git patches, complete changed files, a one-page HTML report and live database upgrade scripts when needed. Use for fixes, features, refactors or updates to attached, uploaded or connected repositories when the user wants patches to apply themselves or requires read-only repository access. Use alongside applicable development and review skills.
+description: 'Deliver code changes as a ZIP with validated Git .patch files, the complete changed files and a one-page HTML report with a short summary, to-dos and copy-and-paste commit messages, plus live database upgrade scripts when needed. ALWAYS use this skill before changing anything in an existing project or repository that is attached, uploaded, connected or already in the chat, even if the user only says "fix this", "add", "change", "update" or "refactor" and mentions neither patches nor this skill. Covers one-line fixes, follow-up changes and audit fixes, in code, scripts, configs, SQL and docs. Never hand over a bare .patch file, loose files or a pasted diff instead. Not for questions or reviews without changes, standalone snippets, or when the user asks for another format or direct edits. Use alongside applicable development and review skills.'
 license: MIT
 compatibility: Needs Git 2.32 or newer and Python 3.8 or newer. No packages or network access.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Code Patcher
 
 Use this skill as a delivery contract. Solve the requested problem with the relevant enabled tools, plugins and skills, follow repository conventions, and produce the bundle below. Do not impose a separate investigation method or install dependencies solely because this skill is active.
+
+## When it applies
+
+- Use it for every change to an existing project, whatever its size and whether or not the user names the skill or asks for a patch.
+- It stays active for the whole conversation. A follow-up fix gets a complete new bundle with its own report, never only a patch or a pasted diff. If these instructions are no longer in context, read this file again before you deliver.
+- If the user has not applied the previous bundle yet, deliver one cumulative bundle that replaces it. If that is unclear, compare with the current source when you can read it, and say in the reply which state the new bundle builds on.
+- Skip it when nothing in a project changes, such as a question, a review without fixes or a standalone snippet, or when the user asks for another format or direct edits.
 
 ## Protect the source
 

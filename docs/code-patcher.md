@@ -17,9 +17,11 @@ If a task needs another script that you run once, it gets a folder named after i
 
 ## Use it
 
-Ask for a change as usual and mention the skill once:
+Ask for a change as usual. The agent picks the skill on its own when you want something changed in a project:
 
-> Use code-patcher. Pending orders should expire after 30 minutes and release their stock.
+> Pending orders should expire after 30 minutes and release their stock.
+
+If it ever doesn't, start with "Use code-patcher". For a different format or direct edits, say so in your request.
 
 The agent needs to be able to read the repository, for example as a ZIP upload, a local folder or a GitHub link. If a live database is involved, it asks which version you run.
 
