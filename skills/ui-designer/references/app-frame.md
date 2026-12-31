@@ -12,6 +12,7 @@ For new tools and redesigns, and whenever a job touches the title bar, first sta
 | Hotkeys | Page in the settings, each one can be changed |
 | Login | Form centered in the window: app icon, name, password, one filled button. No picture |
 | Update available | Download icon with a green dot above the settings icon in the rail, version in the tooltip |
+| Working in background | Progress bar on the taskbar icon |
 | Finished in background | Small green mark on the taskbar icon, no popup |
 | Theme | Follows the system, can be changed in the settings |
 | App icon | Cyan symbol on a dark rounded tile |

@@ -1,5 +1,11 @@
 # Changelog
 
+## ui-designer 1.3.0
+
+- New rules for development tools, such as incoming patches, branches, conflicts, commits, checks, issues, tests, code editing and publishing
+- Activity over a year is shown as small squares
+- Work in the background shows its progress on the taskbar icon
+
 ## ui-designer 1.2.0
 
 - New rules for controls and editing, such as checkboxes, switches, dates, secrets, search results, renaming and dragging

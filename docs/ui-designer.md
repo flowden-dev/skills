@@ -20,7 +20,7 @@ The picture shows [FlowCodr](https://github.com/flowden-dev/FlowCodr), a Windows
 | Open files with | Default editor |
 | Remove missing folders | Remove missing |
 
-The full rules are in [SKILL.md](../skills/ui-designer/SKILL.md). Extra files cover [views and lists](../skills/ui-designer/references/views.md), [controls and editing](../skills/ui-designer/references/controls.md), [dashboards](../skills/ui-designer/references/dashboards.md), [management pages](../skills/ui-designer/references/management.md), the [app frame](../skills/ui-designer/references/app-frame.md) and [code views](../skills/ui-designer/references/code-views.md).
+The full rules are in [SKILL.md](../skills/ui-designer/SKILL.md). Extra files cover [views and lists](../skills/ui-designer/references/views.md), [controls and editing](../skills/ui-designer/references/controls.md), [development tools](../skills/ui-designer/references/dev-tools.md), [dashboards](../skills/ui-designer/references/dashboards.md), [management pages](../skills/ui-designer/references/management.md), the [app frame](../skills/ui-designer/references/app-frame.md) and [code views](../skills/ui-designer/references/code-views.md).
 
 ## Use it
 

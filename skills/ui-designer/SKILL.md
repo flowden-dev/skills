@@ -3,7 +3,7 @@ name: ui-designer
 description: Design interfaces for desktop apps. Use for any GUI work on a desktop program, such as windows, dialogs, settings, mockups and small UI edits, also when a new feature only adds a button or a page. Not for websites, web apps, HTML pages or reports, phone apps or widgets.
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # UI designer
@@ -34,6 +34,7 @@ Pick the size of the job first:
    - `references/management.md` for admin tools, lists of entries, larger forms, permissions and server control
    - `references/app-frame.md` for new tools, rail, title bar, window size, login, updates, hotkey settings, app icon and themes
    - `references/code-views.md` for code views, looking up names in code, and comparing code or pictures
+   - `references/dev-tools.md` for tools around patches, Git, GitHub, builds, tests and code editing
 5. **Review** with section 7 before showing anything.
 
 Load the humanizer skill for visible text if it is installed. Labels still follow section 4 and never grow into sentences. If another design skill is loaded, this one decides on layout and amount of text.
