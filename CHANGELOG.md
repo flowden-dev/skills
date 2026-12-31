@@ -1,5 +1,14 @@
 # Changelog
 
+## ui-designer 1.1.0
+
+- New rules for main views, lists and side panels
+- The main button is at the top left where people come to act, and at the bottom right after reading
+- New views start with a look at professional tools and a list of what people need there
+- Hotkeys are made for the left hand, fit the keyboard in use and can all be changed
+- Pictures are compared side by side, with the slider as an option
+- The review also checks speed, right-click menus and other views with the same parts
+
 ## script-builder 1.0.0
 
 - First public release

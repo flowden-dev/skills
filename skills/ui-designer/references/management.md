@@ -5,14 +5,14 @@ For desktop admin tools that list, edit and control things: users, servers, entr
 | Element | Default |
 | --- | --- |
 | Overview | Cards of equal size: circle or icon, name, one quiet line, state. A table in the cases below |
-| Person | Circle with initial or picture, name, role as quiet second line |
+| Person | Profile picture in a circle, initials only if there is none, name, role as quiet second line |
 | State | Colored word such as "Active", "Locked", "Invited" |
 | Opening an entry | Own page with a back arrow and the path, such as "Users / Ben" |
 | Editing | Dialog with Cancel and Save, title such as "Edit Ben" |
 | Actions of one entry | Menu behind three dots |
 | Selecting several | Checkbox appears on hover |
 | Actions for several | Floating bar at the bottom center with count and icons |
-| Adding | Plus icon in the rail |
+| Adding | Row "Add" at the end of the list. With cards, a last card with a plus |
 | Many entries | Pages, with the total count |
 | Filter and sort | In the column header, filter icon in the accent while active |
 | Form | Two columns, small label above each field |

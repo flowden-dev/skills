@@ -8,7 +8,7 @@ For dashboards, monitoring and single charts inside a desktop app. The house sty
 | Amount | A lot on one screen, in an even grid divided by thin lines, no cards |
 | Navigation | Icon rail with tooltips, page name on top of the content |
 | Filters | One row above everything they affect: time range as buttons such as `1 h`, `24 h`, `7 d`, the rest as dropdowns |
-| Key number | Big number, small gray name above, arrow with percent below |
+| Key number | Icon and big number, small gray name above, arrow with percent below if there is a trend |
 | Trend | 2 px line without fill, faint horizontal grid lines only |
 | Several lines | One color each, names with colored dots above the chart |
 | Comparison | Lying bars, longest first, name above and value at the right |
