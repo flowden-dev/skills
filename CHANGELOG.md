@@ -1,5 +1,9 @@
 # Changelog
 
+## script-builder 1.0.0
+
+- First public release
+
 ## repo-writer 1.0.0
 
 - First public release

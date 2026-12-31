@@ -8,3 +8,5 @@ insert_final_newline = true
 trim_trailing_whitespace = true
 [*.{md,json,yml,yaml}]
 indent_size = 2
+[*.cmd]
+end_of_line = crlf

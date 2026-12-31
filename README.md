@@ -8,6 +8,7 @@ Skills for coding agents such as Claude and Codex. Each one is a folder with a `
 | [cpp-coder](docs/cpp-coder.md) | Writes clean, well-organized C++ with a consistent style and a clear file structure. It also keeps comments to a minimum |
 | [ui-designer](docs/ui-designer.md) | Designs interfaces for desktop apps |
 | [repo-writer](docs/repo-writer.md) | Creates and maintains Git repositories |
+| [script-builder](docs/script-builder.md) | Builds scripts with a guided console interface |
 
 ## Install
 
@@ -23,6 +24,7 @@ Download the ZIP of a skill, such as `code-patcher.zip`, from the [latest releas
 /plugin install cpp-coder@flowden-skills
 /plugin install ui-designer@flowden-skills
 /plugin install repo-writer@flowden-skills
+/plugin install script-builder@flowden-skills
 ```
 
 ### Codex and other agents
@@ -32,6 +34,7 @@ npx skills add flowden-dev/skills --skill code-patcher
 npx skills add flowden-dev/skills --skill cpp-coder
 npx skills add flowden-dev/skills --skill ui-designer
 npx skills add flowden-dev/skills --skill repo-writer
+npx skills add flowden-dev/skills --skill script-builder
 ```
 
 You can also copy a skill's folder from `skills/` into your agent's skills folder.

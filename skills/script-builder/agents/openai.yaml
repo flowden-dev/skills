@@ -1,0 +1,13 @@
+interface:
+  display_name: Script Builder
+  short_description: Build scripts with a guided console interface
+  default_prompt: Use $script-builder to build a setup script for this project.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

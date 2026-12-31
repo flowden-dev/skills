@@ -22,6 +22,11 @@
       "name": "repo-writer",
       "source": "./skills/repo-writer",
       "description": "Creates and maintains Git repositories"
+    },
+    {
+      "name": "script-builder",
+      "source": "./skills/script-builder",
+      "description": "Builds scripts with a guided console interface"
     }
   ]
 }
