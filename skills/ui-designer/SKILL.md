@@ -3,7 +3,7 @@ name: ui-designer
 description: Design interfaces for desktop apps. Use for any GUI work on a desktop program, such as windows, dialogs, settings, mockups and small UI edits, also when a new feature only adds a button or a page. Not for websites, web apps, HTML pages or reports, phone apps or widgets.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # UI designer
@@ -29,6 +29,7 @@ Pick the size of the job first:
 3. **Look around.** Check online how two or three professional products solve the same job: layout, what stands out, what they leave out. Learn from them, do not copy them. Look at what they offer too, not only at how they look, and compare it with your plan. This step prevents the most rework, so do it before building and not after the first complaint. If the direction is still open and the user is around, show two or three mockups that differ in layout, not only in color.
 4. **Build** with the house style (section 2) and the rules in sections 3 to 6. Keep colors, sizes and spacing in one theme file. Read an extra file only if the job needs it:
    - `references/views.md` for every main view, overview, list with details and side panel, so for nearly every job bigger than a dialog
+   - `references/controls.md` for the look and behavior of checkboxes, switches, sliders, dates, secrets, tabs with a close button, search results, renaming, dragging and values in tables
    - `references/dashboards.md` for dashboards, monitoring and any chart
    - `references/management.md` for admin tools, lists of entries, larger forms, permissions and server control
    - `references/app-frame.md` for new tools, rail, title bar, window size, login, updates, hotkey settings, app icon and themes
@@ -99,7 +100,7 @@ For another audience, keep the shapes and choose colors that fit the purpose, th
 | Status bar | State at the left, a few quiet facts at the right, such as count or branch |
 | Scrollbar | Thin, always visible, no track |
 | Unsaved work | `*` after the name, on the tab and in the window title |
-| Known progress | Ring with name and percent |
+| Known progress | Ring with name and percent. In a list a thin accent bar below the row, with the percent at the right |
 | Context menu | Icon, name, hotkey on the right. Destructive entries last, red, below a line |
 | Hotkeys | Quiet plain text such as `Ctrl+O`, no key caps |
 | Text | Inter, bundled if the license allows, else the system font. 13 px body, three or four sizes, two weights |

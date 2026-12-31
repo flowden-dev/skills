@@ -1,5 +1,12 @@
 # Changelog
 
+## ui-designer 1.2.0
+
+- New rules for controls and editing, such as checkboxes, switches, dates, secrets, search results, renaming and dragging
+- Missed events and new functions are marked with a dot on the view they belong to
+- Commit lists show branches as lines with profile pictures
+- Running tasks get their own screen or a short list in the status bar
+
 ## ui-designer 1.1.0
 
 - New rules for main views, lists and side panels

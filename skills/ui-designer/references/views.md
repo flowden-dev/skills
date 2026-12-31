@@ -17,6 +17,8 @@ For every main view, overview, list with details, side panel and tool with sever
 | Group such as a project | Tag with its name in its own color on a faint tint of it |
 | Heading inside a list | Small and gray with the number of items, then a thin line to the edge |
 | Filter | Filter icon in the header of the list with a menu: all, one or several groups. Star beside it for favorites. Accent while active |
+| New entry in a list over time | Small label "New" in the accent at the right, such as for commits |
+| Branches in a commit list | Colored lines at the left with the profile picture of the person as the point |
 | Adding | Row "Add" with a plus at the end of the list |
 | Details | At the right, filled with a single click |
 
@@ -29,6 +31,8 @@ For every main view, overview, list with details, side panel and tool with sever
 - When the panel gets narrow, the tag goes first and the tile keeps the color. The name goes last.
 - "Add" stays visible at the bottom edge when a long list scrolls. Dropping files or folders on the list adds them too.
 - A filter that is on must be noticed. The heading counts what is shown, such as "3 of 12", and the tooltip of the icon names the filter.
+- "New" goes away once the entry was selected or the view was left. For things people manage, the state dot and the number already say it, so they get no label.
+- Branch lines need a picture of at least 18 px and rows of equal height. The picture in the line replaces the one beside the name. Name the branch in a tag where it begins. If there is only one branch, leave the lines out.
 - Files, commits, logs and tables have rows of their own. Tiles and dots are for things people manage, such as repositories, projects and servers.
 
 ## Use the full potential
@@ -58,6 +62,18 @@ A view that works but only shows the minimum gets sent back. Before building, wr
 - Details people come back to, such as search results or a definition, open as tabs beside the content, not as popups that cover it. Each tab can be closed and has back and forward with its own history. Offer both the same tab and a new one.
 - Starting without a file opens the overview. Starting with a file opens the file.
 - The side panel is open at every start, whatever was hidden last time. Its size and place are remembered, an icon in the rail hides it, and "Reset layout" restores the default.
+
+## News and missed events
+
+- Something that happened in another view puts a dot on the icon of that view in the rail: red for a failure, amber for attention, accent for news. The tooltip says what it is, such as "Builds, 1 failed". It goes away when the view was opened. There is no bell and no collection of messages.
+- After an update, a dot in the accent marks each new function where it is. It goes away with the first use, and at the latest with the next update. A new function inside another view also marks the icon of that view. No window at the start.
+- If an icon has several reasons for a dot, show the most serious one.
+
+## Running tasks
+
+- A task people want to follow, such as a build or patching several repositories, gets its own screen in the view it belongs to, with steps, progress and errors.
+- Tasks that only have to be named, such as fetching in the background, stand as "2 tasks" at the right of the status bar. A click opens a short list with name and progress.
+- Never show the same task in both ways at once in one view.
 
 ## Many items
 

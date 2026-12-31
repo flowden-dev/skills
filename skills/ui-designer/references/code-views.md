@@ -27,6 +27,7 @@ For code views, looking up names in code, and comparing code or pictures. The ho
 
 - Below about 900 px of width for both sides, show the comparison one below the other with - and + in front.
 - Empty space on one side is hatched or slightly lighter, so nobody takes it for an empty line. Marks beside the scrollbar show where changes are.
+- Matches of a search have their marks beside the scrollbar too, in the color of the found word.
 - Files that are only new or only deleted use one pane over the full width.
 - Pictures: both sides have the same zoom and position. The slider also moves with the arrow keys. Transparent areas get a quiet checker pattern, and tiny pictures are enlarged with hard pixels.
 - Reading a change fast is a task of its own. Up and down change the file, right shows the next changes that were not on screen yet, left goes back. Jump by what is visible, not line by line.
