@@ -27,6 +27,11 @@
       "name": "script-builder",
       "source": "./skills/script-builder",
       "description": "Builds scripts with a guided console interface"
+    },
+    {
+      "name": "repo-entry",
+      "source": "./skills/repo-entry",
+      "description": "Optimizes working with repositories"
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## repo-entry 1.0.0
+
+- First public release
+
 ## ui-designer 1.3.0
 
 - New rules for development tools, such as incoming patches, branches, conflicts, commits, checks, issues, tests, code editing and publishing
