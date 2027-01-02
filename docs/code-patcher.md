@@ -21,7 +21,9 @@ Ask for a change as usual. The agent picks the skill on its own when you want so
 
 > Pending orders should expire after 30 minutes and release their stock.
 
-If it ever doesn't, start with "Use code-patcher". For a different format or direct edits, say so in your request.
+A new repository comes as a patch too. Create an empty repository, without a README or license, and apply it there.
+
+If it ever doesn't start, begin with "Use code-patcher". For a different format or direct edits, say so in your request.
 
 The agent needs to be able to read the repository, for example as a ZIP upload, a local folder or a GitHub link. If a live database is involved, it asks which version you run.
 

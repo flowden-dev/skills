@@ -1,5 +1,12 @@
 # Changelog
 
+## code-patcher 1.3.0
+
+- Also starts when you say "implement", "build" or "go ahead", and when a question or plan turns into a change
+- New repositories are delivered as a patch ZIP too, and later changes as a patch against the last delivery
+- Notes or prompts that ask for "a patch" get the full ZIP
+- Long tasks keep the delivery as their last step, and the ZIP is checked before it is sent
+
 ## repo-entry 1.0.0
 
 - First public release

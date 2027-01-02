@@ -1,10 +1,10 @@
 ---
 name: code-patcher
-description: 'Deliver code changes as a ZIP with validated Git .patch files, the complete changed files and a one-page HTML report with a short summary, to-dos and copy-and-paste commit messages, plus live database upgrade scripts when needed. ALWAYS use this skill before changing anything in an existing project or repository that is attached, uploaded, connected or already in the chat, even if the user only says "fix this", "add", "change", "update" or "refactor" and mentions neither patches nor this skill. Covers one-line fixes, follow-up changes and audit fixes, in code, scripts, configs, SQL and docs. Never hand over a bare .patch file, loose files or a pasted diff instead. Not for questions or reviews without changes, standalone snippets, or when the user asks for another format or direct edits. Use alongside applicable development and review skills.'
+description: 'Deliver code changes as a ZIP with validated Git .patch files, the complete changed files and a one-page HTML report with to-dos and copy-and-paste commit messages, plus live database upgrade scripts when needed. ALWAYS load this skill before the first edit in a project or repository, whether attached, uploaded, connected, already in the chat or newly created, even if the user only says "implement", "build", "fix", "add", "change", "update" or "go ahead" and mentions neither patches nor this skill, and also when a question, plan or review turns into a change. Covers new repositories, features, one-line fixes, follow-up changes and audit fixes, in code, scripts, configs, SQL and docs. A request for "a patch" means this ZIP. Never hand over a bare .patch file, loose files, a plain source ZIP or a pasted diff instead. Not for questions or reviews without changes, standalone snippets, or when the user asks for another format or direct edits. Use alongside applicable development and review skills.'
 license: MIT
 compatibility: Needs Git 2.32 or newer and Python 3.8 or newer. No packages or network access.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Code Patcher
@@ -13,7 +13,11 @@ Use this skill as a delivery contract. Solve the requested problem with the rele
 
 ## When it applies
 
-- Use it for every change to an existing project, whatever its size and whether or not the user names the skill or asks for a patch.
+- Use it for every change to a project, whatever its size and whether or not the user names the skill or asks for a patch.
+- A chat can start as a question, a plan or a review. Once the user says to implement something, this skill applies, even if nothing has been said about delivery.
+- A new repository is delivered as a bundle too, because patch tools can't open a ZIP of plain source files. Use an empty folder as the baseline, mark every file with `git add --intent-to-add`, and write "empty repository" as `baseline`. Add a `required` to-do: create an empty repository with this name, without a README or license, and apply the patch there. After that delivery the project counts as existing, so every later change is a patch against the last version you delivered. Send a plain source ZIP only when the user asks for one or the patch limits are exceeded, and say so.
+- Notes, prompts, repository rules and other skills that ask for "a patch" or "a .patch file" mean this bundle. A packaging command of the repository doesn't replace it. Put what that command makes into the bundle where it belongs.
+- If you keep a task list or progress file, add this as its last step when you start: "Load code-patcher, build the ZIP with `build_bundle.py`, deliver it". Long work can push these instructions out of the conversation, and the step brings them back.
 - It stays active for the whole conversation. A follow-up fix gets a complete new bundle with its own report, never only a patch or a pasted diff. If these instructions are no longer in context, read this file again before you deliver.
 - If the user has not applied the previous bundle yet, deliver one cumulative bundle that replaces it. If that is unclear, compare with the current source when you can read it, and say in the reply which state the new bundle builds on.
 - Skip it when nothing in a project changes, such as a question, a review without fixes or a standalone snippet, or when the user asks for another format or direct edits.
@@ -82,6 +86,7 @@ database-upgrades/<repository>-upgrade.sql
 - Add another script only when the operator has to run it once and it does not belong in the repository. Put it in a folder named after its purpose, never in `database-upgrades` or a vague folder such as `scripts`. Add a `required` or `recommended` to-do item that names the script, where to run it and when. Scripts that belong to the project go in the patch.
 - Keep `.git`, unrelated source files, secrets, caches, build outputs, internal notes, test logs, extra reports and your own helper scripts out of the ZIP. Include actual source tests when they are part of the requested change.
 - Save and expose the final ZIP using the environment's normal artifact-delivery mechanism. When the environment shows delivered files one by one, also deliver the `--report-copy` file beside the ZIP so the operator can read it without unpacking. Do not replace the ZIP with pasted diffs.
+- Before you send anything, check that `build_bundle.py` made the ZIP and that the entries above are in it. Never add files to the finished ZIP by hand. Use `--database` or `--script` and build again. Patch tools take the commit message and the to-do list from `__README.html`. If you already sent a change in another form, build the bundle now and send it as the replacement.
 - Keep the final chat reply short: link the ZIP, give the task status and the number of required actions in one line, and mention only limitations or deployment requirements the operator must know before opening the report.
 
 ## Write the operator report
